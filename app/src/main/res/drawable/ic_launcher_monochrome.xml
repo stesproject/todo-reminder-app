@@ -3,24 +3,22 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <group
-        android:scaleX="0.9"
-        android:scaleY="0.9"
-        android:translateX="5.4"
-        android:translateY="5.4">
-        <path
-            android:fillColor="#00000000"
-            android:pathData="M54,23A31,31 0,1 1,53.99 23Z"
-            android:strokeWidth="4.2"
-            android:strokeColor="#FF000000" />
-        <path
-            android:fillColor="#FF000000"
-            android:pathData="M54,23h0v6h0zM54,79h0v6h0zM23,54h6v0h-6zM79,54h6v0h-6z"
-            android:strokeWidth="3.4"
-            android:strokeColor="#FF000000"
-            android:strokeLineCap="round" />
-        <path
-            android:fillColor="#FF000000"
-            android:pathData="M54,37c-1.1,0 -2,0.9 -2,2v1.3c-5.4,1 -9.5,5.7 -9.5,11.4v8.8l-3,3v1.5h29v-1.5l-3,-3v-8.8c0,-5.7 -4.1,-10.4 -9.5,-11.4V39C56,37.9 55.1,37 54,37zM50,67c0,2.2 1.8,4 4,4s4,-1.8 4,-4H50z" />
-    </group>
+    <!-- Top hanging loop (hollow ring) -->
+    <path
+        android:fillColor="#FF000000"
+        android:fillType="evenOdd"
+        android:pathData="M51,29a4.8,4.8 0,1 0,0.01 0zM51,31.7a2.1,2.1 0,1 1,-0.01 0z" />
+    <!-- Sculpted bell body with clean arc cutout hugging the lower-right badge -->
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M51,36.2C42.2,36.2 37.2,43.0 37.2,52.0C37.2,59.0 35.1,63.3 32.8,65.7C31.9,66.6 32.1,68.1 33.1,68.9C33.6,69.3 34.3,69.5 35.0,69.5L56.34,69.5A12.8,12.8 0,0 1,64.9 53.2C64.9,52.8 64.8,52.4 64.8,52.0C64.8,43.0 59.8,36.2 51,36.2z" />
+    <!-- Bell clapper -->
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M45.8,71.0A5.2,5.2 0,0 0,56.2 71.0z" />
+    <!-- Lower-right circular checkmark badge with bold punched-out checkmark -->
+    <path
+        android:fillColor="#FF000000"
+        android:fillType="evenOdd"
+        android:pathData="M68.5,55.0a10.5,10.5 0,1 0,0.01 0zM63.1,66.0c-0.5,-0.5 -0.5,-1.4 0,-1.9c0.5,-0.5 1.4,-0.5 1.9,0l2.1,2.1l5.2,-5.2c0.5,-0.5 1.4,-0.5 1.9,0c0.5,0.5 0.5,1.4 0,1.9l-6.2,6.2c-0.5,0.5 -1.4,0.5 -1.9,0z" />
 </vector>
