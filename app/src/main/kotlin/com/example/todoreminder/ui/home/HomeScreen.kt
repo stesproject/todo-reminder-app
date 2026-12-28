@@ -29,8 +29,8 @@ import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.ExpandLess
 import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.NotificationsNone
-import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.Repeat
+import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.Snooze
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.Button
@@ -146,9 +146,7 @@ fun HomeScreen(
       settings = uiState.settings,
       permissionStatus = permissionStatus,
       onRefreshPermissions = { permissionStatus = PermissionStatusHelper.check(context) },
-      onSelectAccent = viewModel::setAccentId,
       onSelectThemeMode = viewModel::setThemeMode,
-      onToggleDynamicColor = viewModel::setUseDynamicColor,
       onSelectDefaultPreAlert = viewModel::setDefaultPreAlertMinutes,
       onSelectDefaultSnooze = viewModel::setDefaultSnoozeMinutes,
       onTestAlarm = {
@@ -200,8 +198,8 @@ internal fun HomeScreenContent(
           IconButton(onClick = onOpenSettings) {
             Box {
               Icon(
-                imageVector = Icons.Rounded.Palette,
-                contentDescription = "Appearance and phone setup",
+                imageVector = Icons.Rounded.Settings,
+                contentDescription = "Settings",
                 tint = MaterialTheme.colorScheme.onSurface,
               )
               if (!permissionStatus.allCriticalGranted) {

@@ -95,16 +95,8 @@ class HomeViewModel(
     }
   }
 
-  fun setAccentId(accentId: String) {
-    viewModelScope.launch { settingsRepository.setAccentId(accentId) }
-  }
-
   fun setThemeMode(themeMode: ThemeMode) {
     viewModelScope.launch { settingsRepository.setThemeMode(themeMode) }
-  }
-
-  fun setUseDynamicColor(enabled: Boolean) {
-    viewModelScope.launch { settingsRepository.setUseDynamicColor(enabled) }
   }
 
   fun setDefaultPreAlertMinutes(minutes: Int) {

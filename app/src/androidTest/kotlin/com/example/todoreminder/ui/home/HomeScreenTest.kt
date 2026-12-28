@@ -85,5 +85,6 @@ class HomeScreenTest {
     composeTestRule.onNodeWithText("Drink water").assertExists()
     composeTestRule.onNodeWithText("Evening meds").assertExists()
     composeTestRule.onNodeWithContentDescription("Create reminder").assertExists()
+    composeTestRule.onNodeWithContentDescription("Settings").assertExists()
   }
 }

@@ -1,12 +1,7 @@
 package com.example.todoreminder.ui.settings
 
 import android.content.Intent
-import android.os.Build
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -18,12 +13,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AlarmOn
-import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.WarningAmber
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -37,7 +30,6 @@ import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -45,7 +37,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -57,7 +48,6 @@ import com.example.todoreminder.alarm.PermissionStatusHelper
 import com.example.todoreminder.alarm.PhonePermissionStatus
 import com.example.todoreminder.data.AppSettings
 import com.example.todoreminder.data.ThemeMode
-import com.example.todoreminder.ui.theme.AccentPreset
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
@@ -65,9 +55,7 @@ fun AppearanceAndPermissionsSheet(
   settings: AppSettings,
   permissionStatus: PhonePermissionStatus,
   onRefreshPermissions: () -> Unit,
-  onSelectAccent: (String) -> Unit,
   onSelectThemeMode: (ThemeMode) -> Unit,
-  onToggleDynamicColor: (Boolean) -> Unit,
   onSelectDefaultPreAlert: (Int) -> Unit,
   onSelectDefaultSnooze: (Int) -> Unit,
   onTestAlarm: () -> Unit,
@@ -112,92 +100,6 @@ fun AppearanceAndPermissionsSheet(
         style = MaterialTheme.typography.headlineSmall,
         color = MaterialTheme.colorScheme.onSurface,
       )
-
-      // Accent Color Swatches
-      Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text(
-          text = "COLOR",
-          style = MaterialTheme.typography.labelMedium,
-          color = MaterialTheme.colorScheme.primary,
-        )
-        val rows = AccentPreset.entries.chunked(4)
-        rows.forEach { rowPresets ->
-          Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-          ) {
-            rowPresets.forEach { preset ->
-              val selected = !settings.useDynamicColor && settings.accentId == preset.id
-              Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                modifier =
-                  Modifier
-                    .clip(RoundedCornerShape(12.dp))
-                    .clickable {
-                      onToggleDynamicColor(false)
-                      onSelectAccent(preset.id)
-                    }
-                    .padding(6.dp),
-              ) {
-                Box(
-                  modifier =
-                    Modifier
-                      .size(44.dp)
-                      .then(
-                        if (selected) {
-                          Modifier.border(2.dp, MaterialTheme.colorScheme.onSurface, CircleShape).padding(3.dp)
-                        } else {
-                          Modifier
-                        },
-                      )
-                      .clip(CircleShape)
-                      .background(preset.swatchColor),
-                  contentAlignment = Alignment.Center,
-                ) {
-                  if (selected) {
-                    Icon(
-                      imageVector = Icons.Rounded.Check,
-                      contentDescription = "Selected",
-                      tint = Color.White,
-                      modifier = Modifier.size(20.dp),
-                    )
-                  }
-                }
-                Spacer(modifier = Modifier.height(4.dp))
-                Text(
-                  text = preset.label,
-                  style = MaterialTheme.typography.labelSmall,
-                  color =
-                    if (selected) {
-                      MaterialTheme.colorScheme.onSurface
-                    } else {
-                      MaterialTheme.colorScheme.onSurfaceVariant
-                    },
-                )
-              }
-            }
-          }
-        }
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-          Row(
-            modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween,
-          ) {
-            Text(
-              text = "Dynamic color",
-              style = MaterialTheme.typography.bodyMedium,
-              color = MaterialTheme.colorScheme.onSurface,
-              modifier = Modifier.weight(1f),
-            )
-            Switch(
-              checked = settings.useDynamicColor,
-              onCheckedChange = onToggleDynamicColor,
-            )
-          }
-        }
-      }
 
       // Theme Mode
       Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {

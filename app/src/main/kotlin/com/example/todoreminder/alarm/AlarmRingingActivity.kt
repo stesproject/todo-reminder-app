@@ -52,7 +52,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.todoreminder.TodoReminderApp
 import com.example.todoreminder.data.AppSettings
 import com.example.todoreminder.data.ThemeMode
-import com.example.todoreminder.ui.theme.AccentPreset
 import com.example.todoreminder.ui.theme.TodoReminderTheme
 import java.time.Instant
 import java.time.ZoneId
@@ -110,11 +109,7 @@ class AlarmRingingActivity : ComponentActivity() {
         }
       }
 
-      TodoReminderTheme(
-        themeMode = settings.themeMode,
-        accentPreset = AccentPreset.fromId(settings.accentId),
-        dynamicColor = settings.useDynamicColor,
-      ) {
+      TodoReminderTheme(themeMode = settings.themeMode) {
         activeAlarm?.let { alarm ->
           AlarmRingingContent(
             alarm = alarm,

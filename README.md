@@ -11,7 +11,7 @@ A minimalist, offline-first Android reminder and alarm app built with Kotlin, Je
 - **Day-Grouped Timeline**: Organizes active reminders under **Overdue**, **Today**, **Tomorrow**, and upcoming day sections, with a collapsible **Paused** section and swipe-to-delete with undo.
 - **Automatic Rescheduling**: Re-registers active alarms automatically after device reboot, system time or timezone changes, app updates, and exact-alarm permission changes (`BootAndTimeChangeReceiver`).
 - **Permissions & Setup Sheet**: Check and jump directly to system settings for Notifications, Lock-screen alarm, Exact alarms, and Unrestricted battery optimization, plus trigger a 5-second test alarm to verify delivery.
-- **Appearance Customization**: Choose System, Light, or Dark theme, pick from 8 minimalist accent palettes (Indigo, Teal, Sage, Terracotta, Rose, Amber, Lavender, Graphite), or enable Material You dynamic color on Android 12+.
+- **Appearance Customization**: Choose System, Light, or Dark theme with Material You dynamic color enabled automatically on Android 12+ (falling back to an Indigo palette on older Android versions).
 - **Local Offline Storage**: Persists reminders and preferences on-device using Jetpack DataStore and `kotlinx.serialization`.
 
 ## Download & Install

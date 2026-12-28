@@ -3,7 +3,6 @@ package com.example.todoreminder.data
 import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
-import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.intPreferencesKey
@@ -25,9 +24,7 @@ enum class ThemeMode {
 }
 
 data class AppSettings(
-  val accentId: String = "slate_indigo",
   val themeMode: ThemeMode = ThemeMode.SYSTEM,
-  val useDynamicColor: Boolean = false,
   val defaultPreAlertMinutes: Int = 10,
   val defaultSnoozeMinutes: Int = 10,
 )
@@ -35,11 +32,7 @@ data class AppSettings(
 interface SettingsRepository {
   val settings: Flow<AppSettings>
 
-  suspend fun setAccentId(accentId: String)
-
   suspend fun setThemeMode(themeMode: ThemeMode)
-
-  suspend fun setUseDynamicColor(enabled: Boolean)
 
   suspend fun setDefaultPreAlertMinutes(minutes: Int)
 
@@ -51,9 +44,7 @@ class DefaultSettingsRepository(
 ) : SettingsRepository {
 
   private object Keys {
-    val ACCENT_ID = stringPreferencesKey("accent_id")
     val THEME_MODE = stringPreferencesKey("theme_mode")
-    val USE_DYNAMIC_COLOR = booleanPreferencesKey("use_dynamic_color")
     val DEFAULT_PRE_ALERT_MINUTES = intPreferencesKey("default_pre_alert_minutes")
     val DEFAULT_SNOOZE_MINUTES = intPreferencesKey("default_snooze_minutes")
   }
@@ -72,24 +63,14 @@ class DefaultSettingsRepository(
         val parsedThemeMode =
           ThemeMode.entries.firstOrNull { it.name == rawThemeMode } ?: ThemeMode.SYSTEM
         AppSettings(
-          accentId = prefs[Keys.ACCENT_ID] ?: "slate_indigo",
           themeMode = parsedThemeMode,
-          useDynamicColor = prefs[Keys.USE_DYNAMIC_COLOR] ?: false,
           defaultPreAlertMinutes = prefs[Keys.DEFAULT_PRE_ALERT_MINUTES] ?: 10,
           defaultSnoozeMinutes = prefs[Keys.DEFAULT_SNOOZE_MINUTES] ?: 10,
         )
       }
 
-  override suspend fun setAccentId(accentId: String) {
-    context.settingsDataStore.edit { it[Keys.ACCENT_ID] = accentId }
-  }
-
   override suspend fun setThemeMode(themeMode: ThemeMode) {
     context.settingsDataStore.edit { it[Keys.THEME_MODE] = themeMode.name }
-  }
-
-  override suspend fun setUseDynamicColor(enabled: Boolean) {
-    context.settingsDataStore.edit { it[Keys.USE_DYNAMIC_COLOR] = enabled }
   }
 
   override suspend fun setDefaultPreAlertMinutes(minutes: Int) {

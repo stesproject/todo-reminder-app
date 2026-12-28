@@ -22,7 +22,6 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.todoreminder.data.AppSettings
 import com.example.todoreminder.data.ThemeMode
-import com.example.todoreminder.ui.theme.AccentPreset
 import com.example.todoreminder.ui.theme.TodoReminderTheme
 
 class MainActivity : ComponentActivity() {
@@ -63,11 +62,7 @@ class MainActivity : ComponentActivity() {
         )
       }
 
-      TodoReminderTheme(
-        themeMode = settings.themeMode,
-        accentPreset = AccentPreset.fromId(settings.accentId),
-        dynamicColor = settings.useDynamicColor,
-      ) {
+      TodoReminderTheme(themeMode = settings.themeMode) {
         Surface(
           modifier = Modifier.fillMaxSize(),
           color = MaterialTheme.colorScheme.background,

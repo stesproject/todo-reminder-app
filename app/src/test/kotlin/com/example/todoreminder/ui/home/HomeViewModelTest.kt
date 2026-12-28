@@ -146,16 +146,8 @@ private class FakeSettingsRepository : SettingsRepository {
   private val state = MutableStateFlow(AppSettings())
   override val settings: Flow<AppSettings> = state
 
-  override suspend fun setAccentId(accentId: String) {
-    state.value = state.value.copy(accentId = accentId)
-  }
-
   override suspend fun setThemeMode(themeMode: ThemeMode) {
     state.value = state.value.copy(themeMode = themeMode)
-  }
-
-  override suspend fun setUseDynamicColor(enabled: Boolean) {
-    state.value = state.value.copy(useDynamicColor = enabled)
   }
 
   override suspend fun setDefaultPreAlertMinutes(minutes: Int) {
